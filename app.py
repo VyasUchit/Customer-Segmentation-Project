@@ -15,18 +15,18 @@ if 'page' not in st.session_state:
 
 # Side bar Navigation
 
-st.sidebar.title("📌 Navigation")
+st.sidebar.title("Navigation")
 
-if st.sidebar.button("🏠 Home"):
+if st.sidebar.button("Home"):
     st.session_state.page = "Home"
 
-if st.sidebar.button("📊 Dashboard"):
+if st.sidebar.button("Dashboard"):
     st.session_state.page = "Dashboard"
 
-if st.sidebar.button("🎯 Customer_Segemntation"):
+if st.sidebar.button("Customer_Segemntation"):
     st.session_state.page = "Customer_Segmen"
 
-if st.sidebar.button("💼 Business_insights"):
+if st.sidebar.button("Business_insights"):
     st.session_state.page = "Business_insights" 
 
 # Page - 1 : Home Page
@@ -39,7 +39,7 @@ if st.session_state.page == "Home":
         layout="wide"
     )
 
-    st.title("👨‍💻 About Project")
+    st.title("About Project")
 
     st.write("""
     This project applies Machine Learning to segment customers based on their purchasing behaviour.
@@ -52,13 +52,13 @@ if st.session_state.page == "Home":
     col1,col2,col3,col4 = st.columns(4)
 
     with col1:
-        st.metric("👥 Total Customers", "2,236")
+        st.metric("Total Customers", "2,236")
     with col2:
-        st.metric("📊 Features", "29")
+        st.metric("Features", "29")
     with col3:
-        st.metric("🎯 Clusters", "3")
+        st.metric("Clusters", "3")
     with col4:
-        st.metric("🤖 Algorithm", "K-Means")
+        st.metric("Algorithm", "K-Means")
 
     st.header("Customer Segmentation Analysis")
 
@@ -67,7 +67,7 @@ if st.session_state.page == "Home":
     This project groups customers based on their purchasing behavior so that companies can provide personalized marketing strategies.
     """)
 
-    st.header("📌 Project Overview")
+    st.header(" Project Overview")
 
     st.info("""
     The Customer Segmentation System uses the **K-Means Clustering** algorithm to divide customers into
@@ -80,7 +80,7 @@ if st.session_state.page == "Home":
 
     st.divider()
 
-    st.header("⚙️ Project Workflow")
+    st.header("Project Workflow")
 
     st.markdown("""
     1. Load Customer Dataset
@@ -104,7 +104,7 @@ if st.session_state.page == "Home":
 
     st.divider()
 
-    st.header("🛠️ Technologies Used")
+    st.header("Technologies Used")
 
     col1, col2, col3 = st.columns(3)
 
@@ -151,23 +151,23 @@ if st.session_state.page == "Home":
 
     st.divider()
 
-    st.header("✨ Project Features")
+    st.header("Project Features")
 
     st.markdown("""
-    ✅ Interactive Dashboard
+    Interactive Dashboard
 
-    ✅ Customer Segment Prediction
+    Customer Segment Prediction
 
-    ✅ Business Insights
+    Business Insights
 
-    ✅ Data Visualization
+    Data Visualization
 
-    ✅ Marketing Recommendations
+    Marketing Recommendations
 
-    ✅ User-Friendly Streamlit Interface
+    User-Friendly Streamlit Interface
     """)
 
-    st.header("🚀 Future Enhancements")
+    st.header("Future Enhancements")
 
     st.markdown("""
     - Real-time customer data integration
@@ -183,7 +183,7 @@ if st.session_state.page == "Home":
 
     st.divider()
 
-    st.header("👨‍💻 Developer")
+    st.header("Developer")
 
     st.success("""
     Name: Uchit Vyas
@@ -197,7 +197,7 @@ if st.session_state.page == "Home":
 # Page 2 - Dashboard
 
 if st.session_state.page == "Dashboard":
-    st.title("📊 Customer Segmentation Dashboard")
+    st.title("Customer Segmentation Dashboard")
 
     st.write("Analyze customer behavior across different customer segments.")
 
@@ -207,13 +207,13 @@ if st.session_state.page == "Dashboard":
     col1,col2,col3,col4 = st.columns(4)
 
     with col1:
-        st.metric(label="👥 Total Customers", value=df.shape[0])
+        st.metric(label="Total Customers", value=df.shape[0])
 
     with col2:
-        st.metric(label="🎯 Total Clusters", value=df['Cluster'].nunique())
+        st.metric(label="Total Clusters", value=df['Cluster'].nunique())
 
     with col3:
-        st.metric(label="💰 Average Income", value=f"₹{df['Income'].mean():,.0f}")
+        st.metric(label="Average Income", value=f"₹{df['Income'].mean():,.0f}")
 
 
     cluster_name = {
@@ -298,7 +298,7 @@ if st.session_state.page == "Dashboard":
 # Page 3 - Customer_segment
 
 if st.session_state.page == "Customer_Segmen":
-    st. title("🎯 Customer Segment Predictor")
+    st. title("Customer Segment Predictor")
 
     st.write(
         "Predict the customer segment based on customer purchasing behaviour using the trained K-Means clustering model."
@@ -375,7 +375,7 @@ if st.session_state.page == "Customer_Segmen":
         )
     st.divider()
 
-    if st.button("🎯 Predict Customer Segment", use_container_width=True):
+    if st.button("Predict Customer Segment", use_container_width=True):
 
         input_df = pd.DataFrame({
             "Income": [income],
@@ -400,11 +400,11 @@ if st.session_state.page == "Customer_Segmen":
 
         st.write("Predicted Cluster:", cluster)
 
-        st.subheader("📊 Prediction Result")
+        st.subheader("Prediction Result")
 
         if cluster == 1:
 
-            st.success("🌟 Premium Customer")
+            st.success("Premium Customer")
 
             st.markdown("""
     ### Customer Characteristics
@@ -416,20 +416,20 @@ if st.session_state.page == "Customer_Segmen":
 
     ### Business Recommendation
 
-    ✅ VIP Membership
+    VIP Membership
 
-    ✅ Personalized Product Recommendations
+    Personalized Product Recommendations
 
-    ✅ Premium Discounts
+    Premium Discounts
 
-    ✅ Early Access to New Products
+    Early Access to New Products
 
-    ✅ Exclusive Loyalty Rewards
+    Exclusive Loyalty Rewards
     """)
 
         elif cluster == 2:
 
-            st.warning("🟡 Regular Customer")
+            st.warning("Regular Customer")
 
             st.markdown("""
     ### Customer Characteristics
@@ -440,20 +440,20 @@ if st.session_state.page == "Customer_Segmen":
 
     ### Business Recommendation
 
-    ✅ Loyalty Reward Program
+    Loyalty Reward Program
 
-    ✅ Cross Selling
+    Cross Selling
 
-    ✅ Bundle Offers
+    Bundle Offers
 
-    ✅ Seasonal Discounts
+    Seasonal Discounts
 
-    ✅ Personalized Email Marketing
+    Personalized Email Marketing
     """)
 
         else:
 
-            st.error("🔴 Low Value Customer")
+            st.error("Low Value Customer")
 
             st.markdown("""
     ### Customer Characteristics
@@ -464,21 +464,21 @@ if st.session_state.page == "Customer_Segmen":
 
     ### Business Recommendation
 
-    ✅ Discount Coupons
+    Discount Coupons
 
-    ✅ Win-back Campaigns
+    Win-back Campaigns
 
-    ✅ Limited Time Offers
+    Limited Time Offers
 
-    ✅ Promotional Emails
+    Promotional Emails
 
-    ✅ Customer Re-engagement Strategy
+    Customer Re-engagement Strategy
     """)
             
 # Page - 4 - Business_insights
 
 if st.session_state.page == "Business_insights":
-    st.title("💼 Business Insights")
+    st.title("Business Insights")
 
     st.info("""
     This page summarizes the key business insights derived from the K-Means customer segmentation model.
@@ -488,9 +488,9 @@ if st.session_state.page == "Business_insights":
     st.divider()
 
     # Premium Customers
-    with st.expander("🌟 Premium Customers", expanded=True):
+    with st.expander("Premium Customers", expanded=True):
 
-        st.subheader("📌 Characteristics")
+        st.subheader("Characteristics")
         st.markdown("""
     - High Income
     - High Spending
@@ -499,7 +499,7 @@ if st.session_state.page == "Business_insights":
     - High Customer Engagement
     """)
 
-        st.subheader("📈 Business Insights")
+        st.subheader("Business Insights")
 
         st.write("""
     Premium customers are the company's most valuable customers.
@@ -509,26 +509,26 @@ if st.session_state.page == "Business_insights":
     for long-term business growth.
         """)
 
-        st.subheader("💡 Business Recommendations")
+        st.subheader("Business Recommendations")
 
         st.success("""
-    ✅ Offer VIP Membership
+    Offer VIP Membership
 
-    ✅ Personalized Product Recommendations
+    Personalized Product Recommendations
 
-    ✅ Early Access to New Products
+    Early Access to New Products
 
-    ✅ Premium Customer Support
+    Premium Customer Support
 
-    ✅ Exclusive Discounts & Reward Programs
+    Exclusive Discounts & Reward Programs
         """)
 
     st.divider()
 
     # Regular Customers
-    with st.expander("🟡 Regular Customers"):
+    with st.expander("Regular Customers"):
 
-        st.subheader("📌 Characteristics")
+        st.subheader("Characteristics")
 
         st.markdown("""
     - Moderate Income
@@ -537,7 +537,7 @@ if st.session_state.page == "Business_insights":
     - Consistent Shopping Behaviour
         """)
 
-        st.subheader("📈 Business Insights")
+        st.subheader("Business Insights")
 
         st.write("""
     Regular customers contribute consistently to overall sales.
@@ -545,26 +545,26 @@ if st.session_state.page == "Business_insights":
     premium customers in the future.
         """)
 
-        st.subheader("💡 Business Recommendations")
+        st.subheader("Business Recommendations")
 
         st.success("""
-    ✅ Loyalty Programs
+    Loyalty Programs
 
-    ✅ Cross-selling Products
+    Cross-selling Products
 
-    ✅ Reward Points
+    Reward Points
 
-    ✅ Personalized Email Campaigns
+    Personalized Email Campaigns
 
-    ✅ Product Recommendations
+    Product Recommendations
         """)
 
     st.divider()
 
     # Low Value Customers
-    with st.expander("🔴 Low-Value Customers"):
+    with st.expander("Low-Value Customers"):
 
-        st.subheader("📌 Characteristics")
+        st.subheader("Characteristics")
 
         st.markdown("""
     - Low Income
@@ -573,7 +573,7 @@ if st.session_state.page == "Business_insights":
     - Lower Customer Engagement
         """)
 
-        st.subheader("📈 Business Insights")
+        st.subheader("Business Insights")
 
         st.write("""
     Low-value customers contribute less revenue and interact less
@@ -581,40 +581,40 @@ if st.session_state.page == "Business_insights":
     increase their engagement and encourage repeat purchases.
         """)
 
-        st.subheader("💡 Business Recommendations")
+        st.subheader("Business Recommendations")
 
         st.success("""
-    ✅ Discount Coupons
+    Discount Coupons
 
-    ✅ Seasonal Offers
+    Seasonal Offers
 
-    ✅ Bundle Discounts
+    Bundle Discounts
 
-    ✅ Promotional Email Campaigns
+    Promotional Email Campaigns
 
-    ✅ Re-engagement Marketing
+    Re-engagement Marketing
         """)
 
     st.divider()
 
 
-    st.header("🎯 Business Impact")
+    st.header("Business Impact")
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.metric("🌟 Premium", "High Revenue")
+        st.metric("Premium", "High Revenue")
 
     with col2:
-        st.metric("🟡 Regular", "Growth Potential")
+        st.metric("Regular", "Growth Potential")
 
     with col3:
-        st.metric("🔴 Low-Value", "Re-engagement Needed")
+        st.metric("Low-Value", "Re-engagement Needed")
 
         st.divider()
 
     st.success("""
-    ### 🎯 Final Conclusion
+    Final Conclusion
 
     Customer segmentation helps businesses understand different customer behaviors and make data-driven marketing decisions.
 
